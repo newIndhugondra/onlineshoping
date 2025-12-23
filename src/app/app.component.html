@@ -1,0 +1,24 @@
+<div class="app-container">
+  <!-- Header -->
+  <app-header 
+    [currentUser]="currentUser"
+    [cartItemCount]="cartItemCount"
+    (logout)="onLogout()">
+  </app-header>
+
+  <!-- Main Content -->
+  <main class="main-content" [class.loading]="isLoading">
+    <div class="container-fluid">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <app-footer></app-footer>
+
+  <!-- Loading Spinner -->
+  <div class="loading-overlay" *ngIf="isLoading">
+    <app-loading-spinner></app-loading-spinner>
+  </div>
+</div>
+

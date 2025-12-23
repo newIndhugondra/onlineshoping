@@ -1,0 +1,102 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <!-- Brand -->
+    <a class="navbar-brand" routerLink="/home">
+      <i class="fas fa-shopping-bag me-2"></i>
+      OSS
+    </a>
+
+    <!-- Mobile menu toggle -->
+    <button 
+      class="navbar-toggler" 
+      type="button" 
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navigation menu -->
+    <div class="collapse navbar-collapse" [class.show]="isMenuOpen">
+      <!-- Search bar -->
+      <form class="d-flex me-auto my-2 my-lg-0" (ngSubmit)="onSearch()">
+        <input 
+          class="form-control me-2" 
+          type="search" 
+          placeholder="Search products..."
+          [(ngModel)]="searchQuery"
+          name="searchQuery">
+        <button class="btn btn-outline-light" type="submit">
+          <i class="fas fa-search"></i>
+        </button>
+      </form>
+
+      <!-- Navigation links -->
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active">
+            <i class="fas fa-home me-1"></i>
+            Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/products" routerLinkActive="active">
+            <i class="fas fa-list me-1"></i>
+            Products
+          </a>
+        </li>
+        
+        <!-- Cart -->
+        <li class="nav-item">
+          <a class="nav-link position-relative" routerLink="/cart">
+            <i class="fas fa-shopping-cart me-1"></i>
+            Cart
+            <span class="badge bg-danger position-absolute top-0 start-100 translate-middle" 
+                  *ngIf="cartItemCount > 0">
+              {{ cartItemCount }}
+            </span>
+          </a>
+        </li>
+
+        <!-- User menu -->
+        <li class="nav-item dropdown" *ngIf="currentUser">
+          <a class="nav-link dropdown-toggle" 
+             href="#" 
+             id="userDropdown" 
+             role="button" 
+             (click)="toggleUserMenu()"
+             [attr.aria-expanded]="showUserMenu">
+            <i class="fas fa-user me-1"></i>
+            {{ currentUser.firstName }}
+          </a>
+          <ul class="dropdown-menu" [class.show]="showUserMenu" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" routerLink="/profile">
+              <i class="fas fa-user-cog me-2"></i>Profile
+            </a></li>
+            <li><a class="dropdown-item" routerLink="/orders">
+              <i class="fas fa-box me-2"></i>My Orders
+            </a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" (click)="onLogout()">
+              <i class="fas fa-sign-out-alt me-2"></i>Logout
+            </a></li>
+          </ul>
+        </li>
+
+        <!-- Login/Register -->
+        <li class="nav-item" *ngIf="!currentUser">
+          <a class="nav-link" routerLink="/auth/login">
+            <i class="fas fa-sign-in-alt me-1"></i>
+            Login
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="!currentUser">
+          <a class="nav-link" routerLink="/auth/register">
+            <i class="fas fa-user-plus me-1"></i>
+            Register
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+

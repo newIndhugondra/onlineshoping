@@ -1,0 +1,203 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="hero-text">
+              <h1 class="hero-title">
+                Welcome to <span class="text-primary">OSS</span>
+              </h1>
+              <p class="hero-subtitle">
+                Discover amazing products with unbeatable prices and fast delivery. 
+                Shop with confidence on our premium online shopping platform.
+              </p>
+              <div class="hero-buttons">
+                <a routerLink="/products" class="btn btn-primary btn-lg me-3">
+                  <i class="fas fa-shopping-bag me-2"></i>
+                  Shop Now
+                </a>
+                <a href="#featured-products" class="btn btn-outline-primary btn-lg">
+                  <i class="fas fa-star me-2"></i>
+                  Featured Products
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="hero-image">
+              <div class="hero-graphic">
+                <i class="fas fa-shopping-cart hero-icon"></i>
+                <div class="floating-elements">
+                  <div class="floating-element element-1">
+                    <i class="fas fa-box"></i>
+                  </div>
+                  <div class="floating-element element-2">
+                    <i class="fas fa-truck"></i>
+                  </div>
+                  <div class="floating-element element-3">
+                    <i class="fas fa-credit-card"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories-section">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-subtitle">Find exactly what you're looking for</p>
+      </div>
+      <div class="row">
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4" *ngFor="let category of categories">
+          <div class="category-card">
+            <div class="category-image">
+              <img [src]="category.image || '/assets/images/category-placeholder.jpg'" 
+                   [alt]="category.name" 
+                   class="img-fluid">
+              <div class="category-overlay">
+                <a [routerLink]="['/products']" [queryParams]="{ category: category.slug }" 
+                   class="btn btn-light btn-sm">
+                  Explore
+                </a>
+              </div>
+            </div>
+            <div class="category-content">
+              <h5 class="category-title">{{ category.name }}</h5>
+              <p class="category-count">{{ getCategoryProductCount(category.id) }} Products</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section id="featured-products" class="featured-products-section">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-subtitle">Hand-picked products just for you</p>
+      </div>
+      
+      <!-- Loading State -->
+      <div *ngIf="isLoading" class="text-center">
+        <app-loading-spinner message="Loading featured products..."></app-loading-spinner>
+      </div>
+
+      <!-- Products Grid -->
+      <div *ngIf="!isLoading" class="row">
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4" *ngFor="let product of featuredProducts">
+          <div class="product-card">
+            <div class="product-image">
+              <img [src]="getProductImageUrl(product)" 
+                   [alt]="product.name" 
+                   class="img-fluid">
+              <div class="product-badges">
+                <span class="badge bg-success" *ngIf="product.price.salePrice">Sale</span>
+                <span class="badge bg-warning text-dark" *ngIf="product.isFeatured">Featured</span>
+                <span class="badge bg-danger" *ngIf="!product.inventory.inStock">Out of Stock</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-outline-primary btn-sm me-2" 
+                        (click)="addToWishlist(product)" 
+                        title="Add to Wishlist">
+                  <i class="far fa-heart"></i>
+                </button>
+                <button class="btn btn-primary btn-sm" 
+                        (click)="addToCart(product)" 
+                        [disabled]="!product.inventory.inStock"
+                        title="Add to Cart">
+                  <i class="fas fa-cart-plus"></i>
+                </button>
+              </div>
+            </div>
+            <div class="product-content">
+              <h6 class="product-title">
+                <a [routerLink]="['/products', product.id]">{{ product.name }}</a>
+              </h6>
+              <div class="product-rating">
+                <div class="stars">
+                  <i class="fas fa-star" *ngFor="let star of getStarArray(product.rating.averageRating)"></i>
+                  <i class="far fa-star" *ngFor="let star of getEmptyStarArray(product.rating.averageRating)"></i>
+                </div>
+                <span class="rating-text">({{ product.rating.totalReviews }})</span>
+              </div>
+              <div class="product-price">
+                <span class="current-price" *ngIf="product.price.salePrice">
+                  ${{ product.price.salePrice.toFixed(2) }}
+                </span>
+                <span class="current-price" *ngIf="!product.price.salePrice">
+                  ${{ product.price.basePrice.toFixed(2) }}
+                </span>
+                <span class="original-price" *ngIf="product.price.salePrice">
+                  ${{ product.price.basePrice.toFixed(2) }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View All Products Button -->
+      <div class="text-center mt-4">
+        <a routerLink="/products" class="btn btn-outline-primary btn-lg">
+          <i class="fas fa-th me-2"></i>
+          View All Products
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-shipping-fast"></i>
+            </div>
+            <h5 class="feature-title">Free Shipping</h5>
+            <p class="feature-text">Free shipping on orders over $50. Fast and reliable delivery.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h5 class="feature-title">Secure Payment</h5>
+            <p class="feature-text">Your payment information is secure with our encryption.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-undo"></i>
+            </div>
+            <h5 class="feature-title">Easy Returns</h5>
+            <p class="feature-text">30-day return policy. No questions asked.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-headset"></i>
+            </div>
+            <h5 class="feature-title">24/7 Support</h5>
+            <p class="feature-text">Round-the-clock customer support for your needs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+

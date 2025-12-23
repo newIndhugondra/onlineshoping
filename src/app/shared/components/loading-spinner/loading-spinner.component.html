@@ -1,0 +1,10 @@
+<div class="spinner-container" [class.overlay]="overlay">
+  <div class="spinner-wrapper">
+    <div class="spinner" [class]="'spinner-' + size">
+      <div class="double-bounce1"></div>
+      <div class="double-bounce2"></div>
+    </div>
+    <p class="spinner-message" *ngIf="message">{{ message }}</p>
+  </div>
+</div>
+
